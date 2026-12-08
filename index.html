@@ -66,7 +66,7 @@
       radial-gradient(circle at 76% 30%,#65157966,transparent 46%),
       radial-gradient(circle at 23% 68%,#3e185342,transparent 43%)}
     .hero-inner {display:flex;align-items:center;min-height:610px;position:relative}
-    .hero-art {position:absolute;width:min(56%,560px);right:0;bottom:-8px;z-index:1;
+    .hero-art {position:relative;width:100%;right:auto;bottom:auto;
       filter:drop-shadow(0 0 22px #8f27a34d) drop-shadow(0 0 45px #af43e07a);pointer-events:none;
       opacity:.98;transform-origin:right bottom}
     .hero-inner::after {content:'';position:absolute;right:3%;bottom:3%;width:min(43vw,470px);height:min(43vw,470px);
@@ -153,12 +153,57 @@
     .toast.show {opacity:1;transform:translate(-50%,0)}
 
 
+
+
+    /* Holiday theme */
+    body::before {content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.95) 0 1.2px, transparent 1.5px),
+        radial-gradient(circle at 28% 72%, rgba(255,255,255,.75) 0 1.1px, transparent 1.4px),
+        radial-gradient(circle at 43% 26%, rgba(255,255,255,.92) 0 1.4px, transparent 1.7px),
+        radial-gradient(circle at 61% 82%, rgba(255,255,255,.78) 0 1.2px, transparent 1.5px),
+        radial-gradient(circle at 78% 34%, rgba(255,255,255,.88) 0 1.3px, transparent 1.6px),
+        radial-gradient(circle at 91% 14%, rgba(255,255,255,.82) 0 1.1px, transparent 1.4px),
+        radial-gradient(circle at 84% 63%, rgba(255,255,255,.92) 0 1.2px, transparent 1.5px),
+        radial-gradient(circle at 8% 88%, rgba(255,255,255,.72) 0 1.2px, transparent 1.5px);
+      animation:snow-drift 17s linear infinite}
+    @keyframes snow-drift {0%{transform:translateY(-14px)}100%{transform:translateY(14px)}}
+    .site-header::after {content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;
+      background:linear-gradient(90deg,#0000 0%,#d6615f 10%,#eccb78 20%,#c7578f 32%,#b456ff 46%,#eccb78 58%,#d6615f 71%,#b456ff 83%,#0000 100%);
+      opacity:.7}
+    .holiday-chip {display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:7px 14px;
+      border-radius:999px;border:1px solid #d8a94d;background:linear-gradient(180deg,#4e1831,#331122);
+      color:#ffe7ac;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+      box-shadow:0 0 0 1px #ffffff0e inset,0 10px 30px #00000033}
+    .holiday-chip::before,.holiday-chip::after {content:'✦';color:#ffd46a;text-shadow:0 0 12px #ffd46a99}
+    .hero-copy .cta-wrap {position:relative;display:inline-block;max-width:100%}
+    .cta {position:relative;overflow:visible}
+    .cta:hover {transform:translateY(-3px) scale(1.01);box-shadow:0 0 22px #db79ff,0 0 34px #c14def90}
+    .cta.pulse {animation:cta-breathe 2.35s ease-in-out infinite}
+    @keyframes cta-breathe {0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 10px #ce61fa,0 0 24px #c14def6c}50%{transform:translateY(-1px) scale(1.03);box-shadow:0 0 18px #f092ff,0 0 34px #e474ff99}}
+    .cta::before {content:'';position:absolute;inset:1px;border-radius:999px;background:linear-gradient(180deg,#ffffff33,#ffffff08 40%,#0000 70%);pointer-events:none}
+    .cta::after {content:'';position:absolute;left:14px;right:14px;top:7px;height:16px;border-radius:999px;background:linear-gradient(180deg,#fff8,#fff0);pointer-events:none;opacity:.35}
+    .cta-tag {position:absolute;top:-14px;right:-18px;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;
+      background:linear-gradient(180deg,#b73344,#8d2436);border:1px solid #f0cd78;color:#fff4c4;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+      box-shadow:0 6px 16px #00000040,0 0 0 1px #ffffff20 inset;transform-origin:center;animation:tag-bob 1.8s ease-in-out infinite}
+    .cta-tag::before {content:'✦';color:#ffd468}
+    .cta-tag::after {content:'';position:absolute;inset:0;border-radius:11px;box-shadow:0 0 0 1px #ffffff20 inset;pointer-events:none}
+    @keyframes tag-bob {0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+    .hero-sparkle {position:absolute;right:22px;top:-9px;color:#ffe28a;font-size:14px;animation:twinkle 1.5s ease-in-out infinite}
+    @keyframes twinkle {0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+    .hero-art-wrap {position:absolute;width:min(56%,560px);right:0;bottom:-8px;z-index:1;pointer-events:none}
+    .hero-art {position:relative;width:100%;right:auto;bottom:auto;filter:drop-shadow(0 0 22px #8f27a34d) drop-shadow(0 0 45px #af43e07a);opacity:.98;transform-origin:right bottom}
+    .hero-art-wrap::before {content:'';position:absolute;inset:auto 8% 7% auto;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fbe89c55 0%,#fbe89c00 68%);filter:blur(6px)}
+    .about-ribbon {position:absolute;top:16px;right:18px;z-index:3;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe7a4;background:linear-gradient(180deg,#4c1830,#2d0f20);border:1px solid #cf9f4a;box-shadow:0 8px 18px #00000030}
+    .connect {background:radial-gradient(ellipse at 100% 100%,#48145f7b,transparent 55%),radial-gradient(circle at 12% 0%,#77441438,transparent 34%),#1a0b25}
+    .connect-inner::before {content:'✦';position:absolute;right:14px;top:12px;font-size:24px;color:#ffd97f;text-shadow:0 0 12px #ffd97f77}
+
     /* Tablet */
     @media (max-width:960px) {
       .desktop-nav {gap:16px}.desktop-nav a {font-size:13px}
       .brand-name {font-size:22px}
       .hero {min-height:535px}.hero-inner {min-height:535px}
-      .hero-art {width:min(61%,500px);right:-2%}.hero-copy {width:57%}
+      .hero-art-wrap {width:min(61%,500px);right:-2%}.hero-copy {width:57%}
       .interest-grid {gap:12px}.interest-card {min-height:131px}
       .connect-text {padding-left:120px}
     }
@@ -173,8 +218,12 @@
       .lang-btn {padding:8px 11px;min-width:62px}
       .hero {min-height:584px}
       .hero-inner {min-height:584px;align-items:flex-start}
-      .hero-art {width:385px;max-width:none;right:-74px;bottom:-2px;opacity:1;z-index:1;
+      .hero-art-wrap {width:385px;max-width:none;right:-74px;bottom:-2px;opacity:1;z-index:1}
+      .hero-art {width:100%;max-width:none;right:auto;bottom:auto;opacity:1;z-index:1;
         filter:drop-shadow(0 0 24px #8f27a36a) drop-shadow(0 0 48px #af43e092)}
+      .cta-tag {right:-6px;top:-15px;font-size:10px;padding:6px 9px}
+      .holiday-chip {font-size:10px;letter-spacing:.14em;padding:6px 10px;margin-bottom:11px}
+      .about-ribbon {top:12px;right:12px;font-size:9px;padding:6px 10px}
       .hero::after {content:'';pointer-events:none;position:absolute;inset:0;z-index:0;
         background:linear-gradient(90deg,#130819 0%,#130819e8 20%,#1308198c 47%,transparent 73%),
           radial-gradient(circle at 78% 40%,#8b29bd44 0%,transparent 35%);
@@ -226,6 +275,31 @@
       .connect-pup {width:85px}.connect-text {padding-left:45px}
     }
     @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}*,*:before,*:after {transition:none!important;animation:none!important}}
+  
+    /* Responsive holiday artwork: keep the entire portrait in view. */
+    .hero-art-wrap {top:0;bottom:0;width:48%;right:0;display:flex;align-items:flex-end;justify-content:flex-end}
+    .hero-art {width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain;object-position:right bottom;right:auto;bottom:auto}
+    .hero-art-wrap::before {display:none}
+    .cta-tag {z-index:3;pointer-events:auto;cursor:pointer}
+    @media(max-width:960px) and (min-width:721px){.hero-art-wrap{width:45%;right:0}}
+    @media(max-width:720px){.hero-art-wrap{top:auto;bottom:0;height:370px;width:min(84%,330px);right:-25px}.hero-art{width:100%;height:100%;right:auto}.hero-copy{padding-top:44px}.cta-tag{right:0}}
+    @media(max-width:390px){.hero-art-wrap{height:340px;right:-24px}.hero-art{width:100%;right:auto}}
+  
+    /* Final artwork alignment, with a dedicated mobile composition. */
+    .hero-art-wrap {top:0;bottom:0;right:0;width:50%;height:auto;display:flex;align-items:flex-end;justify-content:center;}
+    .hero-art {width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;}
+    @media(min-width:961px){.hero-art-wrap{right:0;width:50%}}
+    @media(min-width:721px) and (max-width:960px){.hero-art-wrap{right:0;width:46%}}
+    @media(max-width:720px){
+      .hero,.hero-inner{min-height:0}
+      .hero-inner{display:flex;flex-direction:column;align-items:stretch}
+      .hero-copy{order:0;width:100%;max-width:none;padding:40px 0 18px}
+      .hero-art-wrap{position:relative;order:1;top:auto;right:auto;bottom:auto;width:100%;height:clamp(300px,95vw,470px);margin:0 auto;justify-content:center;}
+      .hero-art{height:100%;width:auto;max-width:100%;right:auto;object-position:center bottom}
+      .hero::after{display:none}
+      .hero-inner::after{right:5%;bottom:0;width:90%;height:45%;}
+    }
+
   </style>
 </head>
 <body>
@@ -278,12 +352,14 @@
     <section class="hero" id="home" aria-labelledby="heroTitle">
       <div class="star-hero star-one" aria-hidden="true">✧</div><div class="star-hero star-two" aria-hidden="true">✧</div><div class="star-hero star-three" aria-hidden="true">✧</div>
       <div class="container hero-inner">
-        <img class="hero-art" src="hero-character-polished.png" alt="Anime-style Hilda with black and blue hair, gaming headphones and a German Shepherd puppy" fetchpriority="high" />
+        <div class="hero-art-wrap"><img class="hero-art" src="hero-character-polished.png" alt="Anime-style Hilda with black and blue hair, gaming headphones and a German Shepherd puppy wearing a tiny Santa hat" fetchpriority="high" /></div>
         <div class="hero-copy">
           <p class="hero-greeting"><span aria-hidden="true">✦</span> <span data-i18n="greeting">Welcome to my universe</span></p>
           <h1 class="script" id="heroTitle" data-i18n="heroTitle">Hey, I'm<br>Hilda Senpai! <span class="heart-deco">♡</span></h1>
           <p data-i18n="heroDesc">Content creator, gamer, otaku and just a little bit chaotic. ♡</p>
-          <a class="cta" id="specialLink" href="continue.html"><span data-i18n="mainCta">What you're looking for is here 👀</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          <div class="cta-wrap">
+            <a class="cta pulse" id="specialLink" href="continue.html"><span data-i18n="mainCta">What you're looking for is here 👀</span><svg class="icon"><use href="#i-arrow"/></svg><span class="hero-sparkle" aria-hidden="true">✦</span><span class="cta-tag" data-i18n="ctaTag">Christmas promo</span></a>
+          </div>
           <div class="socials" aria-label="Social media links">
             <a class="social-btn" href="https://www.instagram.com/hilda_senpai/" data-social="instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-instagram"/></svg></a>
             <a class="social-btn" href="#connect" data-social="youtube" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a>
@@ -361,7 +437,7 @@
     const translations = {
       en: {
         navHome:'Home',navAbout:'About',navInterests:'Interests',navConnect:'Connect',
-        greeting:'Welcome to my universe',heroTitle:"Hey, I'm<br>Hilda Senpai! <span class='heart-deco'>♡</span>",
+        holidayChip:'Christmas edition',ctaTag:'Holiday promo',aboutRibbon:'Holiday vibes',greeting:'Welcome to my universe',heroTitle:"Hey, I'm<br>Hilda Senpai! <span class='heart-deco'>♡</span>",
         heroDesc:'Content creator, gamer, otaku and just a little bit chaotic. ♡',
         mainCta:"What you're looking for is here 👀",
         aboutTitle:'About me ♡',aboutText:"I'm a creator who loves games, anime and laughing at my own jokes. Expect geeky adventures, cosplay, food experiments and lots of chaotic affection. ♡",
@@ -373,7 +449,7 @@
       },
       pt: {
         navHome:'Início',navAbout:'Sobre mim',navInterests:'Interesses',navConnect:'Redes',
-        greeting:'Bem-vindo ao meu universo',heroTitle:"Oi, eu sou a<br>Hilda Senpai! <span class='heart-deco'>♡</span>",
+        holidayChip:'Edição de Natal',ctaTag:'Promo de Natal',aboutRibbon:'Clima de Natal',greeting:'Bem-vindo ao meu universo',heroTitle:"Oi, eu sou a<br>Hilda Senpai! <span class='heart-deco'>♡</span>",
         heroDesc:'Criadora de conteúdo, gamer, otaku e (um pouco) caótica. ♡',
         mainCta:'O que você procura está aqui 👀',
         aboutTitle:'Sobre mim ♡',aboutText:'Sou uma criadora apaixonada por jogos, animes e boas risadas! Aqui você encontra um mix de gameplay, humor, cosplay, aventuras culinárias e muito carinho. ♡',
